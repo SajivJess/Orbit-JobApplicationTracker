@@ -1,0 +1,11 @@
+data
+logs
+.git
+.env
+*.zip
+node_modules
+scripts
+README.md
+.test-data
+artifacts
+netlify-site

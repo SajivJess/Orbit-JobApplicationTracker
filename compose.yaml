@@ -1,0 +1,22 @@
+name: orbit
+services:
+  orbit:
+    build: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:4317:4317"
+    environment:
+      ORBIT_PUBLIC_ORIGIN: "${ORBIT_PUBLIC_ORIGIN:-}"
+      ORBIT_ALLOWED_ORIGINS: "${ORBIT_ALLOWED_ORIGINS:-}"
+    volumes:
+      - orbit_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  orbit_data:

@@ -1,0 +1,11 @@
+import { readFileSync,mkdirSync,existsSync,writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname,join } from 'node:path';
+import { openAccounts } from '../src/database.mjs';
+import { createAccount } from '../src/auth.mjs';
+const root=dirname(dirname(fileURLToPath(import.meta.url))),data=join(root,'data');
+mkdirSync(data,{recursive:true});
+const input=JSON.parse(readFileSync(0,'utf8').replace(/^\uFEFF/,''));
+const db=openAccounts(data);await createAccount(db,input,{legacy:true});db.close();
+if(!existsSync(join(data,'config.json')))writeFileSync(join(data,'config.json'),JSON.stringify({port:4317,publicOrigin:'',allowedOrigins:[]},null,2));
+console.log('ORBIT account configured. Password stored as a salted hash.');
